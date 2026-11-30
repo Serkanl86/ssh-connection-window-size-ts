@@ -35,3 +35,10 @@ The window counter is a JavaScript number, not a `BigInt`. A uint32 always fits 
 - `encodeWindowAdjust(recipientChannel, windowSize, { includeTypeByte = true })` returns a `Uint8Array`.
 - `WindowTracker` holds a window, with `apply(adjustment)` and `consume(bytes)`.
 - `WindowAdjustError` is thrown for malformed input and out-of-range values.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
